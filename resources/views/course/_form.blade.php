@@ -1,12 +1,6 @@
 @php
     $course = $course ?? new \App\Models\Course(['is_active' => true]);
 @endphp
-@php
-
-$courses = $user->is_admin
-        ? \App\Models\Course::latest()->get()
-        : $user->courses()->latest()->get();
-@endphp
 
 <x-form-input name="name" label="Name" :value="$course->name" />
 <x-form-textarea name="description" label="Description" :value="$course->description" />
@@ -33,4 +27,3 @@ $courses = $user->is_admin
            @checked(old('is_active', $course->is_active))>
     <label for="is_active">Active</label>
 </div>
-
